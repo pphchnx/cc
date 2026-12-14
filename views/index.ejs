@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <p class="eyebrow">ค่าใช้จ่ายของคุณ</p>
+      <h1>รวมทั้งหมด</h1>
+      <p class="total" id="total">฿0.00</p>
+      <p class="sub" id="count">ยังไม่มีรายการ</p>
+    </header>
+
+    <form class="card add" id="form" autocomplete="off">
+      <div class="field grow">
+        <label for="name">รายการ</label>
+        <input id="name" name="name" type="text" placeholder="เช่น ค่าอาหารกลางวัน" maxlength="60" required>
+      </div>
+      <div class="field">
+        <label for="amount">จำนวนเงิน (บาท)</label>
+        <input id="amount" name="amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required>
+      </div>
+      <div class="field">
+        <label for="category">หมวดหมู่</label>
+        <select id="category" name="category">
+          <option value="อาหาร">อาหาร</option>
+          <option value="เดินทาง">เดินทาง</option>
+          <option value="ที่พัก">ที่พัก</option>
+          <option value="ช้อปปิ้ง">ช้อปปิ้ง</option>
+          <option value="บิล">บิล</option>
+          <option value="อื่นๆ">อื่นๆ</option>
+        </select>
+      </div>
+      <button type="submit" class="btn">เพิ่มรายการ</button>
+    </form>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>รายการ</h2>
+          <button type="button" class="link" id="clear">ล้างทั้งหมด</button>
+        </div>
+        <ul class="list" id="list"></ul>
+        <p class="empty" id="empty">เพิ่มรายการแรกของคุณได้เลย</p>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <h2>หารกัน</h2>
+          <div class="split">
+            <button type="button" class="round" id="minus" aria-label="ลดจำนวนคน">−</button>
+            <div class="people"><span id="people">1</span><small>คน</small></div>
+            <button type="button" class="round" id="plus" aria-label="เพิ่มจำนวนคน">+</button>
+          </div>
+          <p class="each">คนละ <strong id="each">฿0.00</strong></p>
+        </div>
+
+        <div class="card">
+          <h2>แยกตามหมวดหมู่</h2>
+          <ul class="bars" id="bars"></ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">ข้อมูลเก็บในเครื่องของคุณเท่านั้น</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
